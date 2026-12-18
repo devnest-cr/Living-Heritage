@@ -1,0 +1,159 @@
+.detailHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detailName {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin: 8px 0 4px;
+  color: var(--ink);
+}
+
+.detailMeta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.snapshotInfo {
+  padding-top: 4px;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  margin: 18px 0 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+
+.historyItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.decision {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+/* 差异单元格：纯文本 / 富文本预览 / 图片 */
+.plainText {
+  max-width: 340px;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+.richCell {
+  width: 340px;
+  max-width: 100%;
+}
+
+.richBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.richToggle {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  transition: all 0.15s ease;
+}
+
+.richToggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.richPreview {
+  max-height: 240px;
+  overflow: auto;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.richPreview img,
+.richPreview video,
+.richPreview audio {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  margin: 6px 0;
+  border-radius: 6px;
+}
+
+.richPreview p {
+  margin: 0 0 6px;
+}
+
+.richSource {
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  padding: 8px 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.imageWrap {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 220px;
+}
+
+.imageThumb {
+  max-width: 220px;
+  max-height: 160px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  padding: 4px;
+}
+
+.imageCaption {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  word-break: break-all;
+}

@@ -1,0 +1,443 @@
+/* 用户中心页面共用样式（收藏 / 预约 / 个人中心） */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: #e2cfc7;
+}
+
+.cardDisabled {
+  opacity: 0.62;
+  background: var(--surface-2);
+}
+
+.typeTag {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.typeItem {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.typePerson {
+  background: var(--gold-soft);
+  color: #8a6229;
+}
+
+.typeExhibition {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+.cardBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cardTitle:hover {
+  color: var(--primary);
+}
+
+.cardMeta {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-top: 4px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* 预约页 */
+.slotsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.slotCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.slotCard:hover {
+  border-color: #e2cfc7;
+  box-shadow: 0 10px 26px rgba(36, 28, 22, 0.08);
+}
+
+.slotClosed {
+  opacity: 0.68;
+  background: var(--surface-2);
+}
+
+.slotDate {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.slotTime {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.slotNote {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  background: var(--surface-2);
+  border-radius: 7px;
+  padding: 5px 9px;
+}
+
+.slotRemain {
+  margin-top: 6px;
+}
+
+.slotRemainText {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-bottom: 5px;
+}
+
+.slotRemainText strong {
+  color: var(--ok);
+  font-size: 15px;
+}
+
+.slotRemainText .full {
+  color: var(--err);
+}
+
+.slotTrack {
+  height: 6px;
+  background: #eee7dd;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.slotFill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3f9e6b, #6fbf8f);
+}
+
+.slotFillFull {
+  background: linear-gradient(90deg, var(--err), #e07a6e);
+}
+
+.slotBtn {
+  margin-top: 10px;
+  width: 100%;
+}
+
+/* 我的预约卡片 */
+.reserveCard {
+  display: flex;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.reserveDate {
+  width: 72px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px;
+  text-align: center;
+}
+
+.reserveMonth {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.reserveDay {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.15;
+}
+
+.reserveWeek {
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+.reserveBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.reserveTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.reserveTime {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.reserveMeta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  margin-top: 6px;
+}
+
+.codeRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  flex-wrap: wrap;
+}
+
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 2px 10px;
+  border-radius: 7px;
+}
+
+.reserveActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* 预约弹窗 */
+.modalInfo {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
+.modalInfo strong {
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.successBox {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.successIcon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.successTitle {
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.successCode {
+  margin: 14px auto 6px;
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--primary);
+  background: var(--primary-soft);
+  border: 1px dashed #e7b7b1;
+  border-radius: 12px;
+  padding: 10px 24px;
+}
+
+.successDesc {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-bottom: 14px;
+}
+
+/* 个人中心 */
+.profileGrid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.profileSide {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profileCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.profileAvatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #c9a15c, #9a7237);
+  color: #fff;
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.profileName {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.profileAccount {
+  font-size: 13px;
+  color: var(--ink-3);
+  margin-top: 2px;
+}
+
+.commentAdminItem {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.commentAdminItem:last-child {
+  border-bottom: none;
+}
+
+.guardLoading {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .profileGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .card,
+  .reserveCard {
+    flex-wrap: wrap;
+  }
+
+  .cardActions,
+  .reserveActions {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

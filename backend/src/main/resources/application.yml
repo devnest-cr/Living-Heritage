@@ -1,0 +1,56 @@
+server:
+  port: 8080
+  tomcat:
+    # 超过 multipart 上限时 Tomcat 默认只读取 2MB 就断开连接，客户端收不到 413；放宽到 20MB
+    max-swallow-size: 20MB
+
+# 敏感配置不写在本文件里：
+#   MinIO 账号密码：从 implement/.env 读取（与 docker compose 共用同一份）
+#   数据库密码：环境变量 SPRING_DATASOURCE_PASSWORD，或在 implement/.env 中加一行 DB_PASSWORD=...
+#   APP_JWT_SECRET：Base64 编码、至少 32 字节（不设则每次启动随机生成）
+#   APP_ADMIN_INITIAL_PWD：管理员初始密码（不设则随机生成并打印到日志）
+spring:
+  application:
+    name: heritage-museum
+  config:
+    # .env 是 KEY=VALUE 格式，按 properties 文件导入；从 backend 目录启动时位于上一级
+    import: optional:file:../.env[.properties]
+  autoconfigure:
+    # 认证走 JWT + 数据库用户，不需要 Boot 自动创建的内存用户（否则每次启动打印 generated security password）
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  servlet:
+    multipart:
+      # 分片上传每片 5MB，留出余量
+      max-file-size: 10MB
+      max-request-size: 12MB
+  datasource:
+    url: jdbc:mysql://localhost:3306/heritage_museum?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Shanghai
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:}
+    expiration-minutes: 1440
+  admin:
+    username: admin
+    initial-pwd: ${APP_ADMIN_INITIAL_PWD:}
+  cors:
+    allowed-origins: http://localhost:3000
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ROOT_USER:}
+    secret-key: ${MINIO_ROOT_PASSWORD:}
+    bucket: heritage-media
+  upload:
+    # 分片上传的临时目录，合并后写入 MinIO 并删除
+    chunk-dir: ${APP_CHUNK_DIR:./data/chunks}

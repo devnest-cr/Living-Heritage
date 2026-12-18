@@ -1,0 +1,54 @@
+# ===== 密钥与本地环境（切勿提交）=====
+.env
+.env.*
+!.env.example
+
+# ===== 日志 =====
+*.log
+logs/
+
+# ===== 依赖与构建产物 =====
+node_modules/
+.pnpm-store/
+.next/
+out/
+dist/
+build/
+target/
+*.class
+*.jar
+*.war
+*.tsbuildinfo
+next-env.d.ts
+
+# ===== 本地数据 / 临时文件 =====
+backend/data/
+tmp/
+*.tmp
+*.swp
+*~
+
+# ===== IDE / 编辑器 =====
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+*.sublime-*
+
+# ===== 操作系统 =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 嵌套仓库元数据（统一为单仓库时勿提交）=====
+backend/.git/
+frontend/.git/
+
+# ===== AI 助手本地说明 / 过程文档（非项目内容）=====
+/CLAUDE.md
+/frontend/AGENTS.md
+/frontend/前端界面完整文档.md
